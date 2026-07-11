@@ -1,0 +1,26 @@
+[
+  {
+    "task": "给我写一个json文件转html文件的代码",
+    "code_preview": "#!/usr/bin/env python3\n\"\"\"\nJSON to HTML Converter\n\nA command-line tool that converts JSON files to readable HTML format.\nSupports all basic JSON data types with proper escaping and formatting.\n\"\"\"\n\nimport json\nimport sys\nimport os\nimport argparse\nfrom typing import Any, Optional\n\n\ndef escape_html(text: str) -> str:\n    \"\"\"\n    Escape HTML special characters to prevent injection and formatting issues.\n\n    Args:\n        text: The input string to escape.\n\n    Returns:\n        The escaped string wi",
+    "test_output": "============================= test session starts ==============================\nplatform linux -- Python 3.12.13, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python\ncachedir: .pytest_cache\nrootdir: /code\ncollecting ... collected 52 items\n\ntest_solution.py::TestEscapeHtml::test_basic_escaping PASSED             [  1%]\ntest_solution.py::TestEscapeHtml::test_no_escaping_needed PASSED         [  3%]\ntest_solution.py::TestEscapeHtml::test_multiple_special_characters PASSED [  5%]\ntest_solution.py::",
+    "review_issues": [
+      "函数 json_value_to_html 嵌套深度超过4层（if-elif-elif-elif-elif-elif），达到6层",
+      "函数 main 长度超过50行（约65行），包含多个异常处理和分支逻辑",
+      "函数 convert_json_file 长度超过50行（约55行），包含文件操作和异常处理",
+      "代码被截断，缺少完整的CSS样式部分，可能导致生成的HTML页面样式不完整",
+      "在json_value_to_html函数中，对于dict和list的递归调用没有传递max_depth参数，导致max_depth限制失效"
+    ]
+  },
+  {
+    "task": "给我写一个json文件转html文件的代码",
+    "code_preview": "#!/usr/bin/env python3\n\"\"\"JSON to HTML converter - 将JSON文件转换为格式化的HTML文件。\"\"\"\n\nimport argparse\nimport json\nimport sys\nimport os\nfrom typing import Any, List, Union\n\n\ndef escape_html(text: str) -> str:\n    \"\"\"转义HTML特殊字符，防止XSS和格式错误。\n\n    Args:\n        text: 需要转义的原始字符串。\n\n    Returns:\n        转义后的安全HTML字符串。\n    \"\"\"\n    return (\n        text.replace(\"&\", \"&amp;\")\n        .replace(\"<\", \"&lt;\")\n        .replace(\">\", \"&gt;\")\n        .replace('\"', \"&quot;\")\n        .replace(\"'\", \"&#39;\")\n    )\n\n\ndef json_v",
+    "test_output": "============================= test session starts ==============================\nplatform linux -- Python 3.12.13, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python\ncachedir: .pytest_cache\nrootdir: /code\ncollecting ... collected 69 items\n\ntest_solution.py::TestEscapeHtml::test_basic_characters PASSED           [  1%]\ntest_solution.py::TestEscapeHtml::test_special_characters PASSED         [  2%]\ntest_solution.py::TestEscapeHtml::test_combined_characters PASSED        [  4%]\ntest_solution.py::T",
+    "review_issues": [
+      "函数 `json_value_to_html` 长度超过50行（实际约60行），存在圈复杂度较高的问题",
+      "函数 `_dict_to_html` 和 `_list_to_html` 嵌套深度超过4层（实际约5-6层），可读性较差",
+      "函数 `generate_html_body` 存在重复的HTML生成逻辑，圈复杂度较高",
+      "部分函数（如 `_value_to_td_content`）未在代码中完整定义，导致逻辑不完整",
+      "代码在_list_to_html函数中截断，items += json_value_to_html 语句不完整，缺少参数和分号"
+    ]
+  }
+]

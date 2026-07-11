@@ -1,0 +1,24 @@
+[project]
+name = "multi-agent-code-review"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "chromadb>=1.5.9",
+    "langchain>=1.3.4",
+    "langchain-openai>=1.2.2",
+    "langgraph>=1.2.4",
+    "mypy>=2.1.0",
+    "pydantic>=2.13.4",
+    "pylint>=4.0.5",
+    "pytest>=9.0.3",
+    "python-docx>=1.2.0",
+    "python-dotenv>=1.2.2",
+    "pyyaml>=6.0.3",
+    "sentence-transformers>=5.5.1",
+]
+
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true

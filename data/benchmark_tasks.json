@@ -1,0 +1,52 @@
+[
+  {
+    "level": "L1-入门",
+    "task": "写一个函数，输入一个字符串，判断它是否是回文（忽略大小写和标点符号）",
+    "check": "函数正确、有边界处理（空串/单字符/特殊字符）、有测试"
+  },
+  {
+    "level": "L1-入门",
+    "task": "写一个 Python 脚本，读取一个 CSV 文件，统计每列的空值数量和唯一值数量，输出统计表格",
+    "check": "CSV解析正确、统计准确、输出格式化对齐、有argparse"
+  },
+  {
+    "level": "L2-进阶",
+    "task": "实现一个线程安全的有界阻塞队列（BoundedBlockingQueue），支持 put/take/offer/poll 方法，容量可配置",
+    "check": "并发安全、阻塞语义正确、有超时机制、有完整类型注解和docstring"
+  },
+  {
+    "level": "L2-进阶",
+    "task": "写一个 Markdown 转 HTML 的转换器，支持标题(h1-h6)、粗体、斜体、代码块、链接、图片、无序列表、有序列表、表格",
+    "check": "转换结果正确、处理嵌套结构、处理转义字符(含HTML实体)、边界处理空输入"
+  },
+  {
+    "level": "L2-进阶",
+    "task": "实现一个简单的 HTTP 路由器，支持 GET/POST/PUT/DELETE 方法注册，支持路径参数(/users/:id)和查询参数解析，不依赖任何Web框架",
+    "check": "路由匹配正确、参数提取正确、方法分发正确、404处理、有测试"
+  },
+  {
+    "level": "L3-困难",
+    "task": "实现一个 LFU（最不常用）缓存淘汰算法的完整实现，支持 get/put/delete，同时跟踪访问频率和时间戳，容量可配置。要求 O(1) 时间复杂度的 get 和 put 操作",
+    "check": "LFU淘汰正确、O(1)复杂度、线程安全、频率和时间戳双排序、有边界测试"
+  },
+  {
+    "level": "L3-困难",
+    "task": "写一个 Python 代码静态分析工具：输入一个 Python 文件路径，输出每个函数的圈复杂度、行数、参数数量、嵌套深度。用 argparse 支持 --threshold 参数，超过阈值的函数标红输出",
+    "check": "AST解析正确、圈复杂度计算正确、argparse CLI完整、输出格式化对齐、有颜色标记"
+  },
+  {
+    "level": "L3-困难",
+    "task": "实现一个简易数据库：支持 CREATE TABLE、INSERT、SELECT(含WHERE子句)、DELETE、UPDATE 操作。数据存储在 JSON 文件中。SELECT 支持 AND/OR 多条件组合",
+    "check": "SQL解析正确、CRUD操作正确、多条件查询正确、JSON持久化、异常处理完备"
+  },
+  {
+    "level": "L4-挑战",
+    "task": "写一个完整的 REST API 服务（FastAPI风格但手写，不依赖框架）：支持路由注册、请求体JSON解析、路径参数、查询参数、中间件（日志/鉴权）、返回统一 JSON 格式 {code:200,data:...,message:ok}。用 wsgiref 或 http.server 作为底层",
+    "check": "路由正确、参数解析正确、中间件执行正确、统一返回格式、有鉴权demo、有测试"
+  },
+  {
+    "level": "L4-挑战",
+    "task": "实现一个简易的 Git 版本控制系统：支持 init、add、commit、log、branch、checkout、merge(无冲突)。数据存储在 .mygit 目录下，使用 SHA-1 哈希标识对象。要求输出美观的日志格式",
+    "check": "init创建仓库正确、add暂存正确、commit生成快照正确、log显示历史正确、branch/checkout正确、merge无冲突正确、输出格式化美观、有测试"
+  }
+]

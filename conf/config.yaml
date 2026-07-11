@@ -1,0 +1,72 @@
+# ==================== AI 代码质量系统 — Generate + Gate 双模式 ====================
+
+llm:
+  provider: "openai"
+  model: "qwen-plus"
+  base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  api_key: "${LLM_API_KEY}"
+  temperature:
+    code_gen: 0.1        # Generate 模式
+    review: 0.3          # 审查共用
+    creative: 0.7        # Generate 模式边界测试
+  max_tokens: 4096
+
+# ═══════════════════════════════════════════════════════
+# Generate 模式审查配置
+# ═══════════════════════════════════════════════════════
+review:
+  weights:
+    correctness: 0.25
+    safety: 0.20
+    performance: 0.15
+    style: 0.10
+    complexity: 0.10
+    visual: 0.10
+    boundary: 0.10
+
+  debate:
+    enabled: true
+    max_rounds: 3
+    divergence_threshold: 3.0
+
+  pass_threshold: 7.0
+  min_single_score: 5.0
+
+# ═══════════════════════════════════════════════════════
+# Gate 门禁模式配置
+# ═══════════════════════════════════════════════════════
+gate:
+  default_threshold: 7.0
+  file_filter:
+    exclude_dirs: ["__pycache__", ".git", ".venv", "venv", "node_modules"]
+    exclude_test_files: true
+  security_scan:
+    enabled: true
+    scan_hardcoded_secrets: true
+    scan_sql_injection: true
+    scan_command_injection: true
+    scan_deserialization: true
+  coverage:
+    require_tests: true
+    min_ratio_hint: 0.6
+  report:
+    formats: ["json", "text"]
+    output_dir: "./reports/"
+
+memory:
+  backend: "json"
+  persist_dir: "./data"
+
+executor:
+  mode: "auto"
+  sandbox_dir: "./data/sandbox"
+  timeout_seconds: 30
+  test_framework: "pytest"
+  docker:
+    image: "code-sandbox:v3"
+    memory_limit: "512m"
+    cpu_limit: "1"
+    network: "none"
+    read_only: true
+    pids_limit: 50
+    auto_cleanup: false
